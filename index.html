@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>متابعة الختمة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: هادئ خاشع، كضوء النهار في رواق المسجد
    IDEA: رواق المسجد وقارئ أمام المصحف
@@ -66,6 +66,19 @@ tbody tr{cursor:pointer}tbody tr:hover,tr.sel{background:var(--card)}
 .empty{color:var(--mute);padding:18px 0}
 .full{color:var(--done)}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:20px 16px 34px}
+.mus{max-width:760px;margin:0 auto}
+.mushead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.nav{display:flex;align-items:center;gap:8px}
+.nav input{width:84px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:16px;text-align:center}
+.page{position:relative;background:#fffdf8;border:2px solid #c8a46a;outline:1px solid #c8a46a;outline-offset:-9px;border-radius:6px;padding:30px clamp(16px,4vw,38px) 22px;box-shadow:0 14px 40px #3b2a2014;touch-action:pan-y}
+.pmeta{display:flex;justify-content:space-between;color:#8a7562;font-size:14px;border-bottom:1px solid #eadcc6;padding-bottom:8px;margin-bottom:10px;font-family:Amiri,serif}
+.qtext{font-family:"Amiri Quran",Amiri,serif;font-size:clamp(21px,4.6vw,28px);line-height:2.3;text-align:justify;text-align-last:center;color:#1f1712;min-height:420px}
+.sura{display:block;text-align:center;margin:14px 0 6px;padding:6px;border:1.5px solid #c8a46a;border-radius:8px;background:linear-gradient(90deg,#fbf3e4,#fffaf0,#fbf3e4);font-family:Amiri,serif;font-weight:700;font-size:22px;line-height:1.6;color:#3b2a20}
+.basm{display:block;text-align:center;margin-bottom:4px}
+.an{font-family:Amiri,serif;color:#b98a3e;font-size:.8em;white-space:nowrap;margin:0 2px}
+.pno{text-align:center;color:#8a7562;margin-top:12px;font-family:Amiri,serif;font-size:17px}
+.msg{text-align:center;color:var(--mute);padding:60px 10px;font-family:Tajawal,sans-serif;font-size:16px;line-height:1.8}
+.musfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.scene{aspect-ratio:4/3}.scene img{object-position:22% 68%}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -96,6 +109,28 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:20px 16px 34px
   </div>
 </header>
 
+<section class="band" id="mushaf" style="background:#faf5ee">
+  <div class="mus">
+    <div class="mushead">
+      <h2 style="margin:0">المصحف</h2>
+      <div class="nav">
+        <button class="btn" id="pNext" aria-label="الصفحة التالية">التالية ‹</button>
+        <input id="pIn" type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة">
+        <button class="btn" id="pPrev" aria-label="الصفحة السابقة">› السابقة</button>
+      </div>
+    </div>
+    <div class="page" id="mpage">
+      <div class="pmeta"><span id="mSura"></span><span id="mJuz"></span></div>
+      <div class="qtext" id="qtext"><div class="msg">جارٍ تحميل الصفحة…</div></div>
+      <div class="pno" id="mNo"></div>
+    </div>
+    <div class="musfoot">
+      <button class="btn pri" id="pAdv">أنهيت هذه الصفحة، انتقل للتالية</button>
+    </div>
+    <p style="text-align:center;color:var(--mute);font-size:13px;margin:10px 0 0">برواية حفص، وبترقيم صفحات مصحف المدينة النبوية. تحفظ الصفحة موضعك، واسحب يمينًا أو يسارًا للتقليب.</p>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <h2>تقدم الختمة</h2>
@@ -124,7 +159,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:20px 16px 34px
 </section>
 <footer>اضغط على أي يوم في السجل لفتحه وتعديله. يُحفظ كل تغيير تلقائيًا.</footer>
 
-<script id="state" type="application/json">{"days":{"2026-11-20":{"p":{"fajr":true,"dhuhr":true,"asr":true,"maghrib":true,"isha":true},"start":"من اول سورة البقرة الصفحة ٢","end":""},"2026-11-21":{"p":{"fajr":true,"dhuhr":true,"asr":true,"maghrib":true,"isha":true},"start":"من الاية ١٤٢ بداية الجزء ٢","end":"وصلت الى بداية تلك الرسل"},"2026-11-22":{"p":{"fajr":true,"dhuhr":true,"asr":true,"maghrib":true,"isha":true},"start":"تلك الرسل بداية الجزء الثالث","end":"الاية 100 سورة ال عمران"},"2026-11-23":{"p":{"fajr":true,"dhuhr":true,"asr":true,"maghrib":true,"isha":true},"start":"","end":""},"2026-11-24":{"p":{"fajr":true,"dhuhr":true,"asr":true,"maghrib":true,"isha":true},"start":"","end":"الى بداية لايحب الله الجهر بالسوء"},"2026-11-26":{"p":{"fajr":true,"dhuhr":true,"asr":true,"maghrib":true,"isha":true},"start":"من بداية لتجدن أشد الناس عداوة ","end":"الاية ١١٠ الأنعام"},"2026-11-27":{"p":{"fajr":true,"isha":true,"maghrib":true,"asr":true,"dhuhr":true},"start":"","end":""},"2026-11-28":{"p":{"fajr":true,"dhuhr":true,"asr":true,"maghrib":true,"isha":true},"start":"","end":"الاية ٤٠ سورة الانفال"},"2026-11-29":{"p":{"fajr":true,"dhuhr":true,"asr":true,"maghrib":true,"isha":true},"start":"","end":""},"2026-11-30":{"p":{"fajr":true,"dhuhr":true,"asr":true,"maghrib":true,"isha":true},"start":"","end":"الاية ٥ من سورة هود"}},"khatmaStart":"2026-11-20","completed":0}</script>
+<script id="state" type="application/json">{"days":{},"khatmaStart":"","completed":0}</script>
 <script>
 {
 const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
@@ -226,11 +261,67 @@ $('yesNew').onclick=()=>{
 
 $('expBtn').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='khatma-'+key(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 $('impIn').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(d&&d.days){S=d;render();schedule(200);setStatus('تم استرجاع النسخة ✓')}}).catch(()=>setStatus('الملف غير صالح'))};
+const ARD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const QC='quran-pg2-';
+if(!S.mushafPage)S.mushafPage=1;
+const SN=["الفاتحة", "البقرة", "آل_عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"].map(x=>'سورة '+x.replace('_',' '));
+async function fromA(n){
+  const r=await fetch('https://api.alquran.cloud/v1/page/'+n+'/quran-uthmani');
+  if(!r.ok)throw new Error('a');const j=await r.json();
+  return j.data.ayahs.map(a=>({t:a.text,n:a.numberInSurah,s:a.surah.number,sn:SN[a.surah.number-1],j:a.juz}));
+}
+async function fromB(n){
+  const r=await fetch('https://api.quran.com/api/v4/verses/by_page/'+n+'?fields=text_uthmani&per_page=60');
+  if(!r.ok)throw new Error('b');const j=await r.json();
+  return j.verses.map(v=>{const[su,ay]=v.verse_key.split(':').map(Number);return{t:v.text_uthmani,n:ay,s:su,sn:SN[su-1],j:v.juz_number}});
+}
+async function getPage(n){
+  try{const c=localStorage.getItem(QC+n);if(c)return JSON.parse(c)}catch(e){}
+  let d;try{d=await fromA(n)}catch(e){d=await fromB(n)}
+  if(!d||!d.length)throw new Error('empty');
+  try{localStorage.setItem(QC+n,JSON.stringify(d))}catch(e){}
+  return d;
+}
+let mReq=0;
+async function showPage(n){
+  n=Math.max(1,Math.min(604,n|0||1));S.mushafPage=n;$('pIn').value=n;$('mNo').textContent=ARD(n);
+  const id=++mReq;$('qtext').innerHTML='<div class="msg">جارٍ تحميل الصفحة…</div>';
+  try{
+    const d=await getPage(n);if(id!==mReq)return;
+    let h='';
+    d.forEach(a=>{
+      let t=a.t.replace(/\ufeff/g,'');
+      if(a.n===1){
+        h+=`<span class="sura">${esc(a.sn)}</span>`;
+        if(a.s!==1&&a.s!==9){const w=t.split(' ');if(w[0].startsWith('بِسْمِ')&&w.length>4){t=w.slice(4).join(' ')}h+=`<span class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>`}
+      }
+      h+=esc(t)+` <span class="an">﴿${ARD(a.n)}﴾</span> `;
+    });
+    $('qtext').innerHTML=h;
+    const names=[...new Set(d.map(a=>a.sn))];
+    $('mSura').textContent=names.join(' · ');$('mJuz').textContent='الجزء '+ARD(d[0].j);
+    if(n<604)getPage(n+1).catch(()=>{});
+  }catch(e){
+    if(id!==mReq)return;
+    $('qtext').innerHTML=`<div class="msg">تعذّر تحميل الصفحة. تأكد من الاتصال بالإنترنت ثم أعد المحاولة.<br><button class="btn" id="pRetry" style="margin-top:12px">إعادة المحاولة</button></div>`;
+    $('pRetry').onclick=()=>showPage(n);
+  }
+}
+const goPage=n=>{showPage(n);schedule(1500)};
+$('pNext').onclick=()=>goPage(S.mushafPage+1);
+$('pPrev').onclick=()=>goPage(S.mushafPage-1);
+$('pAdv').onclick=()=>{goPage(S.mushafPage+1);$('mushaf').scrollIntoView({behavior:'smooth'})};
+$('pIn').onchange=e=>goPage(+e.target.value);
+{let x0=null;const pg=$('mpage');
+ pg.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+ pg.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)goPage(S.mushafPage+(dx>0?1:-1))},{passive:true});}
+
 render();
+showPage(S.mushafPage);
 if(window.claude&&claude.use){claude.use('artifact').then(a=>{store=a||null;
-  if(!a){try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&l.days){S=l;render()}}catch(e){}}
+  if(!a){try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&l.days){S=l;if(!S.mushafPage)S.mushafPage=1;render();showPage(S.mushafPage)}}catch(e){}}
 }).catch(()=>{store=null})}
-else{try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&l.days){S=l;render()}}catch(e){}}
+else{try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l&&l.days){S=l;if(!S.mushafPage)S.mushafPage=1;render();showPage(S.mushafPage)}}catch(e){}}
 }
 </script>
 </body>
